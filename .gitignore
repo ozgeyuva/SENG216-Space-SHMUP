@@ -136,3 +136,12 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+# Unity generated folders
+/SpaceSHMUP/[Ll]ibrary/
+/SpaceSHMUP/[Tt]emp/
+/SpaceSHMUP/[Oo]bj/
+/SpaceSHMUP/[Ll]ogs/
+/SpaceSHMUP/[Uu]ser[Ss]ettings/
+/SpaceSHMUP/[Bb]uild/
+/SpaceSHMUP/[Bb]uilds/
+/SpaceSHMUP/.vs/
