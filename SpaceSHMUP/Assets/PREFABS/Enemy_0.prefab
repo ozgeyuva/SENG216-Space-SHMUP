@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3502712373231648711}
   - component: {fileID: 2527514016423241665}
   - component: {fileID: 1793842553344917200}
+  - component: {fileID: 178327650}
   m_Layer: 6
   m_Name: Enemy_0
   m_TagString: Untagged
@@ -129,6 +130,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1233665604845571529}
     m_Modifications:
+    - target: {fileID: 7683972585833000119, guid: 0deff7b534ea21e4782cc34104a64693, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 128
+      objectReference: {fileID: 0}
     - target: {fileID: 1788770759649321813, guid: 0deff7b534ea21e4782cc34104a64693, type: 3}
       propertyPath: m_Name
       value: Spaceship1_1
@@ -187,3 +192,13 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1788770759649754997, guid: 0deff7b534ea21e4782cc34104a64693, type: 3}
   m_PrefabInstance: {fileID: 8807006917913003903}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &178327650
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 6738183695602413104}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: ea526bf7dc754e9bb81a3c0f429b3762, type: 3}
+  m_EditorClassIdentifier: Assembly-CSharp::BlinkColorOnHit
+  ignoreOnCollisionEnter: 0
+  hitColor: {r: 1, g: 0, b: 0, a: 1}
+  duration: 0.1

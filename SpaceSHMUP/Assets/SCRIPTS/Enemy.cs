@@ -56,7 +56,6 @@ public class Enemy : MonoBehaviour
         GameObject otherGO = coll.gameObject;
 
         // Temporarily commented out until Role 2 (ProjectileHero) and Role 5 (Main) are merged
-        /*
         // Check for collisions with ProjectileHero
         ProjectileHero p = otherGO.GetComponent<ProjectileHero>();
         if ( p != null )
@@ -85,6 +84,5 @@ public class Enemy : MonoBehaviour
         {
             print( "Enemy hit by non-ProjectileHero: " + otherGO.name );
         }
-        */
     }
 }
