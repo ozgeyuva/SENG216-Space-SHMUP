@@ -588,6 +588,7 @@ MonoBehaviour:
   enemySpawnPerSecond: 0.5
   enemyInsetDefault: 1.5
   gameRestartDelay: 2
+  prefabPowerUp: {fileID: 3448876172940600893, guid: 6e6612571432a4022a3f6f0098aa0865, type: 3}
 --- !u!1001 &1375004912
 PrefabInstance:
   m_ObjectHideFlags: 0

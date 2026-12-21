@@ -12,10 +12,28 @@ public class Main : MonoBehaviour
 
     [Header("Game Settings")]
     public float gameRestartDelay = 2f;
+    
+    [Header("PowerUp Settings")]
+    public GameObject prefabPowerUp;
+
+    private static Main S;
 
     private bool isRestarting = false;
     private Camera mainCamera;
 
+    private void Awake()
+    {
+        S = this;
+    }
+
+    private void OnDestroy()
+    {
+        if (S == this)
+        {
+            S = null;
+        }
+    }
+    
     private void OnEnable()
     {
         Hero.HeroDied += DelayedRestart;
@@ -91,6 +109,39 @@ public class Main : MonoBehaviour
         }
 
         ScheduleNextSpawn();
+    }
+    
+    public static void SHIP_DESTROYED(Enemy enemy)
+    {
+        if (S == null || enemy == null)
+            return;
+
+        if (S.isRestarting)
+            return;
+
+        S.TrySpawnPowerUp(enemy);
+    }
+
+    private void TrySpawnPowerUp(Enemy enemy)
+    {
+        if (prefabPowerUp == null)
+            return;
+
+        float dropChance = Mathf.Clamp01(
+            enemy.powerUpDropChance
+        );
+
+        if (dropChance <= 0f)
+            return;
+
+        if (dropChance >= 1f || Random.value < dropChance)
+        {
+            Instantiate(
+                prefabPowerUp,
+                enemy.transform.position,
+                Quaternion.identity
+            );
+        }
     }
 
     private void DelayedRestart()
