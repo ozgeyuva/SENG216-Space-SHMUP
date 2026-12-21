@@ -88,6 +88,8 @@ public class PowerUp : MonoBehaviour
         {
             type = drop.type;
             letter.text = drop.powerUpLetter;
+            letterColor = drop.powerUpColor;
+            letter.color = letterColor;
         }
         birthTime = Time.time;
 

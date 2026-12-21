@@ -13,6 +13,7 @@ public class WeaponDefinition
     [Min(.01f)] public float delayBetweenShots = .2f;
     public float[] angles = { 0 };
     public string powerUpLetter;
+    public Color powerUpColor = Color.white;
     [Min(0)] public float dropWeight = 1;
 }
 
@@ -54,7 +55,7 @@ public class Weapon : MonoBehaviour
             Destroy(model);
         }
         current = value == eWeaponType.None ? null :
-            System.Array.Find(definitions, d => d.type == value);
+            Main.GET_WEAPON_DEFINITION(value);
         if (current?.model) model = Instantiate(current.model, transform, false);
     }
 
@@ -72,7 +73,7 @@ public class Weapon : MonoBehaviour
         origin.z = 0;
         Quaternion direction = Quaternion.Euler(0, 0, angle);
         ProjectileHero bolt = Instantiate(projectile, origin, direction, anchor);
-        bolt.SetType(current);
+        bolt.SetType(current.type);
         bolt.velocity = direction * Vector3.up * current.velocity;
     }
 }

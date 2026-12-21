@@ -195,6 +195,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5496963725858326504}
     m_Modifications:
+    - target: {fileID: 2449107628655929647, guid: b5b83d91619874846ba606c89bea98f2, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 128
+      objectReference: {fileID: 0}
     - target: {fileID: 5197351394701636816, guid: b5b83d91619874846ba606c89bea98f2, type: 3}
       propertyPath: m_Name
       value: Spaceship3_3

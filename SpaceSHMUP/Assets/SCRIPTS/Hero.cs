@@ -7,10 +7,12 @@ public class Hero : MonoBehaviour
     public static Hero S { get; private set; }
 
     [SerializeField] private Weapon weaponPrefab;
+    [SerializeField] private bool keepSideWeaponsOnSwitch;
     private Weapon[] weapons;
 
     private void Start()
     {
+        Main.RegisterWeapons(weaponPrefab.definitions);
         weapons = new Weapon[5];
         for (int i = 0; i < weapons.Length; i++)
         {
@@ -26,6 +28,9 @@ public class Hero : MonoBehaviour
     {
         if (type == eWeaponType.None || weapons[0].type != type)
         {
+            if (!keepSideWeaponsOnSwitch || type == eWeaponType.None)
+                for (int i = 1; i < weapons.Length; i++)
+                    weapons[i].SetType(eWeaponType.None);
             weapons[0].SetType(type);
             return;
         }

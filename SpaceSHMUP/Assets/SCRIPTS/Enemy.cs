@@ -51,18 +51,38 @@ public class Enemy : MonoBehaviour
         pos = tempPos;
     }
 
-    public virtual void TakeHit(ProjectileHero projectile, Collider hit)
+    void OnCollisionEnter( Collision coll )
     {
-        if (calledShipDestroyed || !bndCheck.isOnScreen) return;
+        GameObject otherGO = coll.gameObject;
 
-        var blink = hit.GetComponentInParent<BlinkColorOnHit>();
-        if (blink && !blink.ignoreOnCollisionEnter) blink.SetColors();
-        health -= projectile.damage;
-        if (health > 0) return;
-
-        calledShipDestroyed = true;
-        Main.SHIP_DESTROYED(this);
-        gameObject.SetActive(false);
-        Destroy(gameObject);
+        // Temporarily commented out until Role 2 (ProjectileHero) and Role 5 (Main) are merged
+        // Check for collisions with ProjectileHero
+        ProjectileHero p = otherGO.GetComponent<ProjectileHero>();
+        if ( p != null )
+        {
+            // Only damage this Enemy if it's on screen
+            if ( bndCheck.isOnScreen )
+            {
+                // Get the damage amount from the Main WEAP_DICT.
+                health -= Main.GET_WEAPON_DEFINITION( p.type ).damageOnHit;
+                if ( health <= 0 )
+                {
+                    // Tell Main that this ship was destroyed
+                    if ( !calledShipDestroyed )
+                    {
+                        calledShipDestroyed = true;
+                        Main.SHIP_DESTROYED( this );
+                    }
+                    // Destroy this Enemy
+                    Destroy( this.gameObject );
+                }
+            }
+            // Destroy the ProjectileHero regardless
+            Destroy( otherGO );
+        }
+        else
+        {
+            print( "Enemy hit by non-ProjectileHero: " + otherGO.name );
+        }
     }
 }

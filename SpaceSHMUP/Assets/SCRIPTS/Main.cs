@@ -18,6 +18,21 @@ public class Main : MonoBehaviour
 
     private static Main S;
 
+    private static readonly System.Collections.Generic.Dictionary<eWeaponType, WeaponDefinition>
+        WEAP_DICT = new();
+
+    public static void RegisterWeapons(WeaponDefinition[] definitions)
+    {
+        WEAP_DICT.Clear();
+        foreach (var definition in definitions)
+            WEAP_DICT[definition.type] = definition;
+    }
+
+    public static WeaponDefinition GET_WEAPON_DEFINITION(eWeaponType type)
+    {
+        return WEAP_DICT[type];
+    }
+
     private bool isRestarting = false;
     private Camera mainCamera;
 

@@ -23,6 +23,12 @@ public class BlinkColorOnHit : MonoBehaviour
         }
     }
 
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (ignoreOnCollisionEnter) return;
+        if (collision.gameObject.TryGetComponent<ProjectileHero>(out _)) SetColors();
+    }
+
     public void SetColors()
     {
         foreach (var slot in slots)

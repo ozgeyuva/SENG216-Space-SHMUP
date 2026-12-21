@@ -40,6 +40,7 @@ MonoBehaviour:
     angles:
     - 0
     powerUpLetter: B
+    powerUpColor: {r: 1, g: 1, b: 1, a: 1}
     dropWeight: 1
   - type: 2
     model: {fileID: 100, guid: ea526bf7dc754e9bb81a3c0f429b3764, type: 3}
@@ -52,6 +53,7 @@ MonoBehaviour:
     - 0
     - 10
     powerUpLetter: S
+    powerUpColor: {r: 0, g: 1, b: 0.85, a: 1}
     dropWeight: 1
   projectile: {fileID: 107, guid: af3516a117c144c7b095c59d8413fa6d, type: 3}
   shotPoint: {fileID: 111}

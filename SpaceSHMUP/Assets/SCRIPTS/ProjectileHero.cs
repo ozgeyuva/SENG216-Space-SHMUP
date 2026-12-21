@@ -4,7 +4,6 @@ using UnityEngine;
 public class ProjectileHero : MonoBehaviour
 {
     public eWeaponType type { get; private set; }
-    public float damage { get; private set; }
     public Vector3 velocity
     {
         get => body.linearVelocity;
@@ -14,7 +13,6 @@ public class ProjectileHero : MonoBehaviour
     private Rigidbody body;
     private BoundsCheck bounds;
     private Renderer visual;
-    private bool spent;
 
     private void Awake()
     {
@@ -23,27 +21,23 @@ public class ProjectileHero : MonoBehaviour
         visual = GetComponent<Renderer>();
     }
 
-    public void SetType(WeaponDefinition definition)
+    public void SetType(eWeaponType weaponType)
     {
-        type = definition.type;
-        damage = definition.damageOnHit;
+        type = weaponType;
+        WeaponDefinition definition = Main.GET_WEAPON_DEFINITION(type);
         var block = new MaterialPropertyBlock();
         block.SetColor("_Color", definition.color);
         visual.SetPropertyBlock(block);
     }
 
+    private void OnCollisionEnter(Collision collision)
+    {
+        // Enemy destroys the bolt at frame end. Stop contacts during intervening physics steps.
+        body.detectCollisions = false;
+    }
+
     private void Update()
     {
         if (!bounds.isOnScreen) Destroy(gameObject);
-    }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        if (spent || !other.gameObject.activeInHierarchy) return;
-        Enemy enemy = other.GetComponentInParent<Enemy>();
-        if (!enemy) return;
-        spent = true;
-        enemy.TakeHit(this, other);
-        Destroy(gameObject);
     }
 }
