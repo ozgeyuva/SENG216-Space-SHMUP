@@ -70,8 +70,25 @@ public class PowerUp : MonoBehaviour
         }
     }
 
+    public eWeaponType type = eWeaponType.Blaster;
+
+    private void OnTriggerEnter(Collider other)
+    {
+        Hero hero = other.GetComponentInParent<Hero>();
+        if (!hero || !gameObject.activeSelf) return;
+        hero.Equip(type);
+        gameObject.SetActive(false);
+        Destroy(gameObject);
+    }
+
     private void Start()
     {
+        WeaponDefinition drop = Hero.S ? Hero.S.RollWeapon() : null;
+        if (drop != null)
+        {
+            type = drop.type;
+            letter.text = drop.powerUpLetter;
+        }
         birthTime = Time.time;
 
         Vector2 direction = Random.insideUnitCircle.normalized;

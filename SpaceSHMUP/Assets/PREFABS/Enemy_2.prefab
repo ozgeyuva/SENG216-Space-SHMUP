@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2806649077518756422}
   - component: {fileID: 7797940556435834647}
   - component: {fileID: 5978504726772635293}
+  - component: {fileID: 178327650}
   m_Layer: 6
   m_Name: Enemy_2
   m_TagString: Untagged
@@ -264,3 +265,13 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5197351394701863152, guid: b5b83d91619874846ba606c89bea98f2, type: 3}
   m_PrefabInstance: {fileID: 6722770401356417755}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &178327650
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 6367194392131580781}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: ea526bf7dc754e9bb81a3c0f429b3762, type: 3}
+  m_EditorClassIdentifier: Assembly-CSharp::BlinkColorOnHit
+  ignoreOnCollisionEnter: 0
+  hitColor: {r: 1, g: 0, b: 0, a: 1}
+  duration: 0.1

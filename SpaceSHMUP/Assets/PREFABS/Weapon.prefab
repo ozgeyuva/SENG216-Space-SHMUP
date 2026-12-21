@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &100
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 101}
+  - component: {fileID: 102}
+  m_Layer: 3
+  m_Name: Weapon
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!4 &101
+Transform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 100}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 111}
+  m_Father: {fileID: 0}
+--- !u!114 &102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 100}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: ea526bf7dc754e9bb81a3c0f429b3760, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Weapon
+  definitions:
+  - type: 1
+    model: {fileID: 100, guid: ea526bf7dc754e9bb81a3c0f429b3763, type: 3}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    damageOnHit: 1
+    velocity: 50
+    delayBetweenShots: 0.2
+    angles:
+    - 0
+    powerUpLetter: B
+    dropWeight: 1
+  - type: 2
+    model: {fileID: 100, guid: ea526bf7dc754e9bb81a3c0f429b3764, type: 3}
+    color: {r: 0, g: 1, b: 0.85, a: 1}
+    damageOnHit: 1
+    velocity: 50
+    delayBetweenShots: 0.4
+    angles:
+    - -10
+    - 0
+    - 10
+    powerUpLetter: S
+    dropWeight: 1
+  projectile: {fileID: 107, guid: af3516a117c144c7b095c59d8413fa6d, type: 3}
+  shotPoint: {fileID: 111}
+  initialType: 1
+--- !u!1 &110
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 111}
+  m_Layer: 3
+  m_Name: ShotPoint
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!4 &111
+Transform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 110}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.4, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 101}

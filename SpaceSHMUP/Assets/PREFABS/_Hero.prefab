@@ -271,6 +271,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac078da1296a3d74cbe16d5e2d929bbe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hero
+  weaponPrefab: {fileID: 102, guid: 7e23857e2c934629b948a264897a543a, type: 3}
   shieldLevel: 1
   speed: 30
   rollMult: -45
