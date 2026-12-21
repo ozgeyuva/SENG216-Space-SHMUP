@@ -581,7 +581,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Main
   spawnEnemies: 1
-  prefabEnemies: []
+  prefabEnemies:
+  - {fileID: 6738183695602413104, guid: 1fde53ab6c5036e8481bb2266cb4dde3, type: 3}
+  - {fileID: 6304720032635724400, guid: ee2d6e9f5da3d441dadf7dfac67e2905, type: 3}
+  - {fileID: 6367194392131580781, guid: e79601f8e63ce7fe190fe8bf967a8ab0, type: 3}
   enemySpawnPerSecond: 0.5
   enemyInsetDefault: 1.5
   gameRestartDelay: 2
