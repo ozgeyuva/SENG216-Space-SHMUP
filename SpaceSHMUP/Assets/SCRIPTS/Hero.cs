@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class Hero : MonoBehaviour
 {
+    public delegate void WeaponFireDelegate();
+    public event WeaponFireDelegate fireEvent;
     public static Hero S { get; private set; }
 
     [Header("Shield")]
@@ -19,6 +21,9 @@ public class Hero : MonoBehaviour
 
     private void Update()
     {
+        if (isDead)
+            return;
+
         float horizontal = Input.GetAxis("Horizontal");
         float vertical = Input.GetAxis("Vertical");
 
@@ -29,12 +34,16 @@ public class Hero : MonoBehaviour
 
         transform.position = position;
 
-        // Hareket ederken gemiye hafif yatış verir.
         transform.rotation = Quaternion.Euler(
             vertical * pitchMult,
             horizontal * rollMult,
             0f
         );
+
+        if (Input.GetKey(KeyCode.Space))
+        {
+            fireEvent?.Invoke();
+        }
     }
     public static event System.Action HeroDied;
 
