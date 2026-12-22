@@ -84,12 +84,13 @@ public class PowerUp : MonoBehaviour
     private void Start()
     {
         WeaponDefinition drop = Hero.S ? Hero.S.RollWeapon() : null;
+
         if (drop != null)
         {
             type = drop.type;
             letter.text = drop.powerUpLetter;
-            letterColor = drop.powerUpColor;
-            letter.color = letterColor;
+
+            ApplyPowerUpColor(drop.powerUpColor);
         }
         birthTime = Time.time;
 
@@ -125,6 +126,57 @@ public class PowerUp : MonoBehaviour
         }
     }
 
+    private void ApplyPowerUpColor(Color color)
+    {
+        // Keep the letter readable.
+        letterColor = Color.white;
+        letter.color = letterColor;
+
+        // Create brighter variations of the main color.
+        Color rimColor = Color.Lerp(
+            color, Color.white, 0.35f
+        );
+
+        Color bandColor = Color.Lerp(
+            color, Color.white, 0.55f
+        );
+
+        // Update the holographic sphere.
+        sphereMaterial.SetColor("_BaseColor", color);
+        sphereMaterial.SetColor("_RimColor", rimColor);
+        sphereMaterial.SetColor("_BandColor", bandColor);
+        sphereMaterial.SetColor("_HitColor", bandColor);
+        sphereMaterial.SetColor("_RevealEdgeColor", rimColor);
+        sphereMaterial.SetColor("_DissolveEdgeColor", rimColor);
+
+        // Update the energy rings.
+        if (energyRings != null)
+        {
+            Color ringColor = rimColor;
+            ringColor.a = 0.85f;
+
+            energyRings.ringColor = ringColor;
+            energyRings.SetOpacity(1f);
+        }
+
+        // Update the sparkle particles.
+        if (sparkles != null)
+        {
+            sparkles.Stop(
+                true,
+                ParticleSystemStopBehavior.StopEmittingAndClear
+            );
+
+            var main = sparkles.main;
+
+            main.startColor = new ParticleSystem.MinMaxGradient(
+                color,
+                bandColor
+            );
+
+            sparkles.Play();
+        }
+    }
     private void RotateSphere()
     {
         sphere.transform.Rotate(
