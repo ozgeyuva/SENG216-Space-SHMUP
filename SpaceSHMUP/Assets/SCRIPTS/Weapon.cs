@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public enum eWeaponType { None, Blaster, Spread }
+public enum eWeaponType { None, Blaster, Spread, Shield }
 
 [System.Serializable]
 public class WeaponDefinition

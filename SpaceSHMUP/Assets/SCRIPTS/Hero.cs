@@ -26,6 +26,14 @@ public class Hero : MonoBehaviour
 
     public void Equip(eWeaponType type)
     {
+        if (isDead)
+            return;
+
+        if (type == eWeaponType.Shield)
+        {
+            shieldLevel = Mathf.Clamp(shieldLevel + 1f, 0f, 4f);
+            return;
+        }
         if (type == eWeaponType.None || weapons[0].type != type)
         {
             if (!keepSideWeaponsOnSwitch || type == eWeaponType.None)
