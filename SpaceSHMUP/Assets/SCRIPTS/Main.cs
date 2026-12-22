@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class Main : MonoBehaviour
 {
@@ -35,6 +36,10 @@ public class Main : MonoBehaviour
 
     private bool isRestarting = false;
     private Camera mainCamera;
+    [Header("Enemy 4 Settings")]
+    public float enemy4Cooldown = 20f;
+
+    private bool enemy4Blocked = false;
 
     private void Awake()
     {
@@ -76,16 +81,31 @@ public class Main : MonoBehaviour
     }
 
     public void SpawnEnemy()
+{
+    if (isRestarting)
+        return;
+
+    if (spawnEnemies && prefabEnemies != null
+        && prefabEnemies.Length > 0)
     {
-        if (isRestarting)
-            return;
+        GameObject[] availableEnemies = prefabEnemies;
 
-        if (spawnEnemies && prefabEnemies != null
-            && prefabEnemies.Length > 0)
+        if (enemy4Blocked)
         {
-            int index = Random.Range(0, prefabEnemies.Length);
+            availableEnemies = System.Array.FindAll(
+                prefabEnemies,
+                prefab => prefab != null &&
+                    prefab.GetComponent<Enemy_4>() == null
+            );
+        }
 
-            GameObject enemyPrefab = prefabEnemies[index];
+        if (availableEnemies.Length > 0)
+        {
+            int index = Random.Range(
+                0, availableEnemies.Length
+            );
+
+            GameObject enemyPrefab = availableEnemies[index];
 
             if (enemyPrefab != null)
             {
@@ -115,15 +135,36 @@ public class Main : MonoBehaviour
                     0f
                 );
 
-                Instantiate(
+                GameObject spawnedEnemy = Instantiate(
                     enemyPrefab,
                     spawnPosition,
                     enemyPrefab.transform.rotation
                 );
+
+                if (spawnedEnemy.GetComponent<Enemy_4>() != null)
+                {
+                    enemy4Blocked = true;
+
+                    StartCoroutine(
+                        Enemy4CooldownRoutine(spawnedEnemy)
+                    );
+                }
             }
         }
+    }
 
-        ScheduleNextSpawn();
+    ScheduleNextSpawn();
+}
+    private IEnumerator Enemy4CooldownRoutine(GameObject enemy)
+    {
+        while (enemy != null)
+        {
+            yield return null;
+        }
+
+        yield return new WaitForSeconds(enemy4Cooldown);
+
+        enemy4Blocked = false;
     }
     
     public static void SHIP_DESTROYED(Enemy enemy)

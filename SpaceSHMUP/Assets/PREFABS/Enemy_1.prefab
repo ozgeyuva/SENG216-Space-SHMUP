@@ -119,12 +119,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_1
   speed: 10
   fireRate: 0.3
-  health: 10
+  health: 4
   score: 100
   powerUpDropChance: 0.5
   waveFrequency: 2
   waveWidth: 4
   waveRotY: 45
+--- !u!114 &178327650
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6304720032635724400}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea526bf7dc754e9bb81a3c0f429b3762, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BlinkColorOnHit
+  ignoreOnCollisionEnter: 0
+  hitColor: {r: 1, g: 0, b: 0, a: 1}
+  duration: 0.1
 --- !u!1001 &5108073294873374827
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -207,13 +222,3 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6097597555631854420, guid: d3e62b3ba8272e74992368802768977b, type: 3}
   m_PrefabInstance: {fileID: 5108073294873374827}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &178327650
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_GameObject: {fileID: 6304720032635724400}
-  m_Enabled: 1
-  m_Script: {fileID: 11500000, guid: ea526bf7dc754e9bb81a3c0f429b3762, type: 3}
-  m_EditorClassIdentifier: Assembly-CSharp::BlinkColorOnHit
-  ignoreOnCollisionEnter: 0
-  hitColor: {r: 1, g: 0, b: 0, a: 1}
-  duration: 0.1
